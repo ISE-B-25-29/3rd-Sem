@@ -1,1 +1,56 @@
+1.Given that an EMPLOYEE class contains following members: Data members: Employee 
+Number, Employee Name, Basic, DA, IT, Net_Sal Memberfunctions : to read the data , to 
+calculate Net_Sal and to print data members. Write a C++ program to read the data of N 
+employees and compute Net_Sal of each Employee (DA=52% of Basic and Income Tax (IT) 
+= 30% of the gross salary). 
 
+#include <iostream> 
+ #include <string>  
+ using namespace std; 
+  
+ class EMPLOYEE{ 
+    private:  
+          int empNo; 
+          string empName; 
+         float basic, DA, IT, net_sal, gross; 
+ public: 
+void readData(){ 
+        cout << "Enter Employee Number: "; 
+        cin >> empNo; 
+        cout << "Enter Employee Name: "; 
+        cin >> empName; 
+        cout << "Enter Basic Salary: "; 
+        cin >> basic; 
+    } 
+    void calculate(){ 
+        DA = 0.52 * basic; 
+        gross = basic + DA; 
+        IT = 0.30 * gross; 
+        net_sal = gross - IT; 
+    } 
+    void printData(){ 
+        cout << "\nEmployee Number: " << empNo; 
+        cout << "\nEmployee Name: " << empName; 
+        cout << "\nBasic Salary: " << basic; 
+        cout << "\nDA: " << DA; 
+        cout << "\nIncome Tax: " << IT; 
+        cout << "\nNet Salary: " << net_sal << endl; 
+    }  
+ }; 
+ int main(){ 
+    int N; 
+    cout << "Enter number of employees: "; 
+    cin >> N; 
+     EMPLOYEE emp[N]; 
+    for(int i = 0; i < N; i++){ 
+        cout << "\nEnter details for Employee " << i + 1 << endl; 
+        emp[i].readData(); 
+        emp[i].calculate(); 
+    } 
+    cout << "\n--- Employee Salary Details ---\n"; 
+    for(int i = 0; i < N; i++){ 
+        emp[i].printData(); 
+        cout << "---------------------------\n"; 
+    } 
+    return 0; 
+ }
